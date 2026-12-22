@@ -1,0 +1,8 @@
+{
+  "model": "Char-Ngram TF-IDF + LogisticRegression (EN/TE/HI)",
+  "samples": 60,
+  "cv_folds": 5,
+  "accuracy": 0.9,
+  "macro_f1": 0.8999,
+  "note": "Baseline academic classifier trained on curated EN/TE/HI demo corpus; extend with LIAR/Weibo/IndicFake for full benchmark evaluation."
+}
