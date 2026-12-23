@@ -57,9 +57,9 @@ export default function PrePublishView({ lang, onToast, onCompleted }) {
     <div className="stack" style={{ gap: 20 }}>
       <div className="page-header" style={{ marginBottom: 0 }}>
         <div>
-          <h1>Module 2 — Pre-Publication Verification Gate</h1>
+          <h1>Pre-Publication Gate</h1>
           <p>
-            Every draft is screened BEFORE publication inside TRUTHLENS AI. The gate assigns <strong>ALLOW</strong>, <strong>WARN</strong>, <strong>HOLD</strong> (human review), or <strong>BLOCK</strong> to prevent high-confidence misinformation and manipulated media from going live.
+            Screen posts before they go live. Each draft is marked <strong>ALLOW</strong>, <strong>WARN</strong>, <strong>HOLD</strong>, or <strong>BLOCK</strong> automatically.
           </p>
         </div>
       </div>

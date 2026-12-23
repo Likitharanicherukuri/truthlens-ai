@@ -1041,6 +1041,52 @@ button, input, textarea, select {
   background: #047857;
 }
 
+/* Balanced Hero Strip & KPI Icon Pills */
+.hero-strip {
+  background: linear-gradient(135deg, #eaf4f8 0%, #ffffff 72%);
+  border: 1px solid #d5e4ec;
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.hero-strip h1 {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kpi-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.kpi-teal { background: #e6f2f6; color: #0b4f6c; }
+.kpi-amber { background: #fffbeb; color: #b45309; }
+.kpi-blue { background: #eff6ff; color: #1d4ed8; }
+.kpi-green { background: #ecfdf5; color: #047857; }
+
 /* Responsive */
 @media (max-width: 1080px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1076,6 +1122,19 @@ button, input, textarea, select {
   }
   .topbar-right .status-chip {
     display: none;
+  }
+  .hero-strip {
+    padding: 18px 16px;
+    border-radius: var(--radius-md);
+  }
+  .hero-strip h1 {
+    font-size: 20px;
+  }
+  .hero-actions {
+    width: 100%;
+  }
+  .hero-actions .btn {
+    flex: 1;
   }
   .page-header h1 {
     font-size: 20px;

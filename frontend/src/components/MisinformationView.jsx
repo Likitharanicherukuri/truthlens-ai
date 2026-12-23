@@ -83,9 +83,9 @@ export default function MisinformationView({ lang, onToast, onCompleted }) {
     <div>
       <div className="page-header">
         <div>
-          <h1>Module 1 — Multimodal Misinformation Lab</h1>
+          <h1>Content Verification</h1>
           <p>
-            Combines English/Telugu/Hindi text ML, FSDUF-inspired sentiment manipulation &amp; uncertainty estimation, RAG evidence verification, ELA image forensics, historical pHash reuse detection, and audio/video signal checks.
+            Check news, images, audio, or video for misleading claims and source evidence in English, Telugu, and Hindi.
           </p>
         </div>
       </div>

@@ -32,14 +32,14 @@ export default function Sidebar({
 
   const groups = [
     {
-      label: 'Workspace',
+      label: 'Overview',
       items: [
         { id: 'overview', label: t.overview, icon: Activity },
         { id: 'prepublish', label: t.prepublish, icon: ShieldCheck },
       ],
     },
     {
-      label: 'Detection Modules',
+      label: 'Security Tools',
       items: [
         { id: 'misinformation', label: t.misinformation, icon: FileSearch },
         { id: 'payment', label: t.payment, icon: Wallet },
@@ -49,7 +49,7 @@ export default function Sidebar({
       ],
     },
     {
-      label: 'Governance & Records',
+      label: 'Review & Records',
       items: [
         { id: 'moderation', label: t.moderation, icon: Scale, badge: pendingModCount },
         { id: 'rag', label: t.rag, icon: BookOpen },

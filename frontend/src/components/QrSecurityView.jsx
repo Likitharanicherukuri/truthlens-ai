@@ -53,9 +53,9 @@ export default function QrSecurityView({ lang, onToast, onCompleted }) {
     <div>
       <div className="page-header">
         <div>
-          <h1>Module 4 — QR Code Security Inspector</h1>
+          <h1>QR Code Security</h1>
           <p>
-            Decodes QR images via pyzbar &amp; OpenCV, parses UPI payment-intent parameters (VPA, merchant name, amount, merchant code), catches deceptive URL redirects, and flags QR sticker-swap mismatches.
+            Preview UPI payment and link destinations before paying or opening to catch scams and merchant mismatches.
           </p>
         </div>
       </div>

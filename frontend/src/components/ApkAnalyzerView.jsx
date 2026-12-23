@@ -45,9 +45,9 @@ export default function ApkAnalyzerView({ lang, onToast, onCompleted }) {
     <div>
       <div className="page-header">
         <div>
-          <h1>Module 6 — Malicious APK Static Analyzer</h1>
+          <h1>APK Safety Check</h1>
           <p>
-            Performs static inspection on uploaded Android APK files: parses <code>AndroidManifest.xml</code> (plain or binary AXML), scores dangerous permissions (Accessibility + SMS OTP interception, dropper, overlay), checks signing certificates, and extracts embedded URLs/IPs.
+            Inspect Android APK files for risky permissions, missing signatures, and suspicious embedded links before installing.
           </p>
         </div>
       </div>
@@ -55,7 +55,7 @@ export default function ApkAnalyzerView({ lang, onToast, onCompleted }) {
       <div className="callout callout-info" style={{ marginBottom: 18 }}>
         <ShieldAlert size={17} style={{ flexShrink: 0, marginTop: 1 }} />
         <div>
-          <strong>Scope Note:</strong> This module analyzes uploaded APK archives statically (without executing them). It does not scan installed apps on a device or replace dynamic sandbox malware detonation (e.g., MobSF / VirusTotal).
+          <strong>Note:</strong> Uploaded APK files are scanned statically without running them. Always prefer official app stores for trusted installs.
         </div>
       </div>
 

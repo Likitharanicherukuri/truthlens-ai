@@ -45,9 +45,9 @@ export default function PaymentFraudView({ lang, onToast, onCompleted }) {
     <div>
       <div className="page-header">
         <div>
-          <h1>Module 3 — Digital Payment Screenshot Forensics</h1>
+          <h1>Payment Check</h1>
           <p>
-            Extracts amount, UPI ID, UTR/reference ID, date, and status from PhonePe, Google Pay, or Paytm screenshots using Tesseract OCR and runs Error Level Analysis (ELA) to spot spliced edits.
+            Check PhonePe, Google Pay, or Paytm screenshots for missing details and signs of editing.
           </p>
         </div>
       </div>
@@ -55,7 +55,7 @@ export default function PaymentFraudView({ lang, onToast, onCompleted }) {
       <div className="callout callout-warn" style={{ marginBottom: 18 }}>
         <ShieldAlert size={18} style={{ flexShrink: 0, marginTop: 1 }} />
         <div>
-          <strong>Credibility Safeguard:</strong> Screenshot forensics detects tampering and inconsistency indicators only. It <strong>cannot independently confirm that money was credited</strong> to a bank account. Always verify directly in your official bank statement, merchant app, or soundbox.
+          <strong>Important:</strong> Screenshot checks only flag signs of editing or inconsistency. They <strong>cannot confirm that money was credited</strong> — always verify inside your bank app or merchant statement.
         </div>
       </div>
 
@@ -66,7 +66,7 @@ export default function PaymentFraudView({ lang, onToast, onCompleted }) {
             <label className="dropzone" style={{ marginBottom: 10 }}>
               <Upload size={26} />
               <div style={{ fontWeight: 600 }}>{file ? file.name : 'Click to upload GPay / PhonePe / Paytm screenshot'}</div>
-              <div style={{ fontSize: 11.5 }}>JPG or PNG • Analyzed locally with Tesseract OCR &amp; ELA</div>
+              <div style={{ fontSize: 11.5 }}>JPG or PNG • Instant receipt &amp; tamper check</div>
               <input type="file" accept="image/*" hidden onChange={(e) => setFile(e.target.files?.[0] || null)} />
             </label>
             <label className="btn btn-secondary btn-sm" style={{ width: '100%', marginBottom: 14, cursor: 'pointer' }}>

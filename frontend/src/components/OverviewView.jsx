@@ -21,61 +21,77 @@ export default function OverviewView({ stats, lang, onNavigate, onInspectRecord 
   const mm = (stats && stats.model_metrics) || {};
 
   const launchers = [
-    { id: 'misinformation', icon: FileSearch, title: 'Multimodal Misinformation', desc: 'EN/TE/HI text ML, image ELA & reuse hash, audio/video checks & RAG citations.' },
-    { id: 'prepublish', icon: ShieldCheck, title: 'Pre-Publication Gate', desc: 'Screen drafts before publishing: Allow, Warn, Hold for Review, or Block.' },
-    { id: 'payment', icon: Wallet, title: 'Payment Screenshot Forensics', desc: 'Tesseract OCR field validation & ELA tampering check for UPI screenshots.' },
-    { id: 'qr', icon: QrCode, title: 'QR Code Security', desc: 'Decode UPI payment intents & URLs, catch refund lures and merchant swaps.' },
-    { id: 'phishing', icon: ShieldAlert, title: 'Phishing & Scam Messages', desc: 'Detect fake KYC/OTP SMS, lookalike bank domains, and punycode URLs.' },
-    { id: 'apk', icon: Smartphone, title: 'APK Static Analyzer', desc: 'Inspect AndroidManifest permissions, signing certs, and embedded C2 URLs.' },
+    { id: 'misinformation', icon: FileSearch, title: 'Content Verification', desc: 'Verify news, images, audio, and video in English, Telugu, and Hindi.' },
+    { id: 'prepublish', icon: ShieldCheck, title: 'Pre-Publication Gate', desc: 'Screen drafts before publishing with Allow, Warn, Hold, or Block.' },
+    { id: 'payment', icon: Wallet, title: 'Payment Check', desc: 'Check PhonePe, GPay, and Paytm screenshots for edits and missing details.' },
+    { id: 'qr', icon: QrCode, title: 'QR Code Security', desc: 'Preview UPI payment and link QR destinations before you scan or pay.' },
+    { id: 'phishing', icon: ShieldAlert, title: 'Phishing & Scam Check', desc: 'Spot fake KYC texts, OTP lures, lottery messages, and lookalike links.' },
+    { id: 'apk', icon: Smartphone, title: 'APK Safety Check', desc: 'Review Android app permissions, certificates, and embedded links safely.' },
   ];
 
   return (
     <div className="stack" style={{ gap: 20 }}>
-      <div className="page-header" style={{ marginBottom: 4 }}>
+      {/* Clean Hero Header */}
+      <div className="hero-strip">
         <div>
-          <h1>Unified AI Risk Assessment Dashboard</h1>
-          <p>
-            Single platform combining multimodal misinformation verification (English, Telugu, Hindi), digital media forensics, fraud prevention, and pre-publication moderation.
-          </p>
+          <h1>Risk Assessment Dashboard</h1>
+          <div className="hero-sub">TRUTHLENS AI · Live protection across content, payments, links, and apps</div>
         </div>
-        <button type="button" className="btn btn-primary" onClick={() => onNavigate('prepublish')}>
-          <ShieldCheck size={15} /> Submit Draft to Gate
-        </button>
+        <div className="hero-actions">
+          <button type="button" className="btn btn-primary" onClick={() => onNavigate('misinformation')}>
+            <FileSearch size={15} /> Verify Content
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={() => onNavigate('qr')}>
+            <QrCode size={15} /> Scan QR
+          </button>
+        </div>
       </div>
 
       {/* KPI Row */}
       <div className="grid-4">
         <div className="stat-card">
-          <div className="stat-top"><span>{t.totalScans}</span><Activity size={16} color="#0b4f6c" /></div>
+          <div className="stat-top">
+            <span>{t.totalScans}</span>
+            <span className="kpi-icon kpi-teal"><Activity size={15} /></span>
+          </div>
           <div className="stat-value mono">{stats ? stats.total_scans : '—'}</div>
-          <div className="stat-foot">Across all 6 detection modules</div>
+          <div className="stat-foot">All verified checks</div>
         </div>
         <div className="stat-card">
-          <div className="stat-top"><span>{t.avgRisk}</span><AlertTriangle size={16} color="#b45309" /></div>
+          <div className="stat-top">
+            <span>{t.avgRisk}</span>
+            <span className="kpi-icon kpi-amber"><AlertTriangle size={15} /></span>
+          </div>
           <div className="stat-value mono">{stats ? `${stats.average_risk_score}` : '—'}</div>
-          <div className="stat-foot">Calibrated 0–100 risk scale</div>
+          <div className="stat-foot">Out of 100</div>
         </div>
         <div className="stat-card">
-          <div className="stat-top"><span>{t.pendingReview}</span><Scale size={16} color="#1d4ed8" /></div>
+          <div className="stat-top">
+            <span>{t.pendingReview}</span>
+            <span className="kpi-icon kpi-blue"><Scale size={15} /></span>
+          </div>
           <div className="stat-value mono">{stats ? stats.pending_moderation : '—'}</div>
-          <div className="stat-foot">{stats ? `${stats.open_appeals} open appeal(s)` : 'Moderator queue'}</div>
+          <div className="stat-foot">{stats ? `${stats.open_appeals} open appeal(s)` : 'Awaiting review'}</div>
         </div>
         <div className="stat-card">
-          <div className="stat-top"><span>{t.ragSources}</span><BookOpen size={16} color="#047857" /></div>
+          <div className="stat-top">
+            <span>{t.ragSources}</span>
+            <span className="kpi-icon kpi-green"><BookOpen size={15} /></span>
+          </div>
           <div className="stat-value mono">{stats ? stats.rag_sources_count : '—'}</div>
-          <div className="stat-foot">{stats ? `${stats.archived_media_hashes} archived media hash(es)` : 'Evidence registry'}</div>
+          <div className="stat-foot">{stats ? `${stats.archived_media_hashes} archived media item(s)` : 'Trusted registry'}</div>
         </div>
       </div>
 
-      {/* Decision Distribution + Model Evaluation */}
+      {/* Decision Distribution + Accuracy */}
       <div className="grid-2">
         <div className="card">
-          <div className="card-title">Pre-Publication &amp; Risk Decisions</div>
+          <div className="card-title">Verdict Breakdown</div>
           {[
-            { key: 'ALLOW', label: 'ALLOW — Low Risk / Verified', color: '#047857' },
+            { key: 'ALLOW', label: 'ALLOW — Safe / Verified', color: '#047857' },
             { key: 'WARN', label: 'WARN — Caution Advised', color: '#b45309' },
-            { key: 'HOLD', label: 'HOLD — Human Moderator Review', color: '#1d4ed8' },
-            { key: 'BLOCK', label: 'BLOCK — High-Confidence Fraud/Fake', color: '#b91c1c' },
+            { key: 'HOLD', label: 'HOLD — Human Review', color: '#1d4ed8' },
+            { key: 'BLOCK', label: 'BLOCK — High Risk', color: '#b91c1c' },
           ].map((d) => {
             const count = dc[d.key] || 0;
             const pct = Math.round((count / total) * 100);
@@ -93,30 +109,36 @@ export default function OverviewView({ stats, lang, onNavigate, onInspectRecord 
           })}
         </div>
 
-        <div className="card">
-          <div className="card-title">Multilingual Classifier Performance</div>
-          <div style={{ fontSize: 12.5, color: 'var(--ink-secondary)', marginBottom: 12 }}>
-            {mm.model || 'Char-Ngram TF-IDF + LogisticRegression (EN/TE/HI)'}
-          </div>
-          <div className="kv-grid" style={{ marginBottom: 10 }}>
-            <div className="kv-item">
-              <div className="kv-key">CV Accuracy ({mm.cv_folds || 5}-fold)</div>
-              <div className="kv-val">{mm.accuracy ? `${(mm.accuracy * 100).toFixed(1)}%` : '—'}</div>
+        <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div>
+            <div className="card-title">Detection Quality</div>
+            <div className="kv-grid" style={{ marginBottom: 14 }}>
+              <div className="kv-item">
+                <div className="kv-key">Accuracy</div>
+                <div className="kv-val" style={{ fontSize: 22, fontWeight: 700, color: 'var(--brand)' }}>
+                  {mm.accuracy ? `${(mm.accuracy * 100).toFixed(1)}%` : '—'}
+                </div>
+              </div>
+              <div className="kv-item">
+                <div className="kv-key">F1 Score</div>
+                <div className="kv-val" style={{ fontSize: 22, fontWeight: 700, color: 'var(--allow-ink)' }}>
+                  {mm.macro_f1 ? `${(mm.macro_f1 * 100).toFixed(1)}%` : '—'}
+                </div>
+              </div>
             </div>
-            <div className="kv-item">
-              <div className="kv-key">Macro F1 Score</div>
-              <div className="kv-val">{mm.macro_f1 ? `${(mm.macro_f1 * 100).toFixed(1)}%` : '—'}</div>
-            </div>
           </div>
-          <div style={{ fontSize: 11.8, color: 'var(--ink-muted)', lineHeight: 1.45 }}>
-            {mm.note || 'Cross-validated across English, Telugu, and Hindi verification datasets.'}
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <span className="badge badge-muted">English</span>
+            <span className="badge badge-muted">Telugu · తెలుగు</span>
+            <span className="badge badge-muted">Hindi · हिन्दी</span>
+            <span className="badge badge-ALLOW">Evidence Backed</span>
           </div>
         </div>
       </div>
 
-      {/* Module Launchers */}
+      {/* Security Tools */}
       <div>
-        <div className="card-title" style={{ marginBottom: 12 }}>Security &amp; Verification Modules</div>
+        <div className="card-title" style={{ marginBottom: 12 }}>Security Tools</div>
         <div className="grid-3">
           {launchers.map((m) => {
             const Icon = m.icon;
@@ -137,19 +159,19 @@ export default function OverviewView({ stats, lang, onNavigate, onInspectRecord 
       {/* Recent Assessments */}
       <div className="card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-          <div className="card-title" style={{ marginBottom: 0 }}>Recent Assessments</div>
+          <div className="card-title" style={{ marginBottom: 0 }}>Recent Activity</div>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => onNavigate('history')}>
-            View All History <ArrowRight size={13} />
+            View All <ArrowRight size={13} />
           </button>
         </div>
         <div className="table-wrap">
           <table className="table">
             <thead>
               <tr>
-                <th>Submission</th>
-                <th>Module</th>
+                <th>Item</th>
+                <th>Tool</th>
                 <th>Score</th>
-                <th>Decision</th>
+                <th>Verdict</th>
                 <th>Action</th>
               </tr>
             </thead>

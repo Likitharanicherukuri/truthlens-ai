@@ -59,9 +59,9 @@ export default function PhishingView({ lang, onToast, onCompleted }) {
     <div>
       <div className="page-header">
         <div>
-          <h1>Module 5 — Phishing URL &amp; Scam Message Detector</h1>
+          <h1>Phishing &amp; Scam Check</h1>
           <p>
-            Analyzes suspicious links, SMS, and WhatsApp forwards in English, Telugu, and Hindi for brand impersonation, typosquatting, punycode homoglyphs, IP hosts, fake KYC/OTP lures, and electricity/lottery scams.
+            Analyze suspicious links, SMS, and WhatsApp messages for impersonation, fake KYC, and OTP scams.
           </p>
         </div>
       </div>

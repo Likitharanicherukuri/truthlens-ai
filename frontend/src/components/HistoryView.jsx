@@ -52,7 +52,7 @@ export default function HistoryView({ onInspectRecord, onToast, onCompleted }) {
       <div className="page-header" style={{ marginBottom: 0 }}>
         <div>
           <h1>Analysis History</h1>
-          <p>Search, filter, inspect, and export past risk assessments across all six modules.</p>
+          <p>Search, filter, inspect, and export your past verification reports.</p>
         </div>
         <button type="button" className="btn btn-secondary" onClick={exportCsv}>
           <Download size={14} /> Export CSV

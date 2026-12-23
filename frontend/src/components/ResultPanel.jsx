@@ -21,18 +21,18 @@ function scoreColor(score) {
 
 function prettyScoreKey(key) {
   const map = {
-    text_ml: 'Multilingual Text ML',
-    sentiment_manipulation: 'Sentiment Manipulation',
-    rag_evidence: 'RAG Evidence Check',
-    image_forensics: 'Image Forensics (ELA/Hash)',
-    audio_forensics: 'Audio Forensics',
-    video_forensics: 'Video Temporal Forensics',
-    url_security: 'URL Security',
-    scam_message: 'Scam Message Heuristics',
-    payment_validation: 'Payment Field Validation',
-    ela_tampering: 'ELA Tampering Score',
-    qr_security: 'QR Payload Security',
-    apk_static: 'APK Static Analysis',
+    text_ml: 'Text Analysis',
+    sentiment_manipulation: 'Tone & Urgency',
+    rag_evidence: 'Evidence Match',
+    image_forensics: 'Image Integrity',
+    audio_forensics: 'Audio Check',
+    video_forensics: 'Video Check',
+    url_security: 'Link Safety',
+    scam_message: 'Scam Indicators',
+    payment_validation: 'Receipt Check',
+    ela_tampering: 'Edit Detection',
+    qr_security: 'QR Safety',
+    apk_static: 'App Permissions',
   };
   return map[key] || key.replace(/_/g, ' ');
 }
@@ -47,10 +47,10 @@ export default function ResultPanel({ result, lang = 'en', onToast, onUpdated })
       <div className="card empty-state">
         <ShieldCheck size={38} strokeWidth={1.5} color="#94a3b8" />
         <div style={{ fontWeight: 700, color: '#334155', fontSize: 14.5 }}>
-          Ready for Unified Risk Assessment
+          Ready to Analyze
         </div>
-        <div style={{ fontSize: 12.5, maxWidth: 340 }}>
-          Submit content on the left or run one of the bundled real sample artifacts to generate calibrated scores, evidence citations, and a moderation decision.
+        <div style={{ fontSize: 12.5, maxWidth: 320 }}>
+          Submit content on the left or try a sample to view risk scores, key findings, and supporting evidence.
         </div>
       </div>
     );
@@ -183,15 +183,15 @@ export default function ResultPanel({ result, lang = 'en', onToast, onUpdated })
         <div className="callout callout-info" style={{ marginBottom: 14 }}>
           <Info size={16} style={{ flexShrink: 0, marginTop: 2 }} />
           <div>
-            <strong>Uncertainty-Aware Safeguard (FSDUF-inspired):</strong> Model uncertainty is elevated ({uncPct}%). Missing or conflicting evidence should be reviewed by a human moderator rather than auto-blocked.
+            <strong>Review Recommended:</strong> Uncertainty is elevated ({uncPct}%). Missing or conflicting evidence should be checked by a human reviewer rather than blocked automatically.
           </div>
         </div>
       )}
 
-      {/* Calibrated Module Scores */}
+      {/* Score Breakdown */}
       {result.module_scores && Object.keys(result.module_scores).length > 0 && (
         <div style={{ marginBottom: 16 }}>
-          <div className="card-title" style={{ marginBottom: 8 }}>Calibrated Module Risk Scores</div>
+          <div className="card-title" style={{ marginBottom: 8 }}>Analysis Breakdown</div>
           {Object.entries(result.module_scores).map(([k, v]) => {
             const val = Number(v || 0);
             return (
