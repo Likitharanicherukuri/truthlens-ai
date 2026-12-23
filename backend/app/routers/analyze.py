@@ -471,7 +471,7 @@ def run_sample(
     db: Session = Depends(get_db),
     user: Optional[User] = Depends(get_current_user_optional),
 ):
-    """Run real end-to-end forensic engines on bundled demo sample artifacts."""
+    """Run real end-to-end forensic engines on sample verification artifacts."""
     samples = generate_all_samples()
     if sample_key not in samples:
         raise HTTPException(status_code=404, detail=f"Unknown sample '{sample_key}'.")
@@ -480,11 +480,11 @@ def run_sample(
     if sample_key == "payment_suspicious":
         res = analyze_payment_screenshot(str(path), filename=path.name)
         risk = fuse_risk_assessment("payment", {"payment_validation": res["payment_risk_score"], "ela_tampering": res["ela"]["ela_score"]}, has_high_confidence_manipulation=(res["ela"]["ela_score"] >= 58))
-        return _persist_record(db, user, "payment", f"Sample Payment Screenshot ({res['detected_app']})", "en", f"Bundled sample: {path.name}", {"payment_validation": res["payment_risk_score"], "ela_tampering": res["ela"]["ela_score"]}, res["indicators"], [], [], risk, [res["credit_verification_note"]], res["artifacts"], res)
+        return _persist_record(db, user, "payment", f"Sample Payment Screenshot ({res['detected_app']})", "en", f"Sample file: {path.name}", {"payment_validation": res["payment_risk_score"], "ela_tampering": res["ela"]["ela_score"]}, res["indicators"], [], [], risk, [res["credit_verification_note"]], res["artifacts"], res)
 
     if sample_key in ("qr_scam", "qr_safe", "qr_phishing_url"):
         payloads = decode_qr_from_image(str(path))
-        expected = "Vignan Campus Bookshop" if sample_key == "qr_safe" else "Sri Sai Store"
+        expected = "Sunrise Bookshop" if sample_key == "qr_safe" else "Sri Sai Store"
         res = analyze_qr_payload(payloads[0], expected_merchant=expected)
         risk = fuse_risk_assessment("qr", {"qr_security": res["risk_score"]}, has_explicit_policy_threat=(res["risk_score"] >= 72))
         return _persist_record(db, user, "qr", f"Sample QR ({sample_key})", "en", payloads[0], {"qr_security": res["risk_score"]}, res["indicators"], [], [], risk, ["Scanning a QR code sends money; never scan a QR to receive refunds."], [], res)

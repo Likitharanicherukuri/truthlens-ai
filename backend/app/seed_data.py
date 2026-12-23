@@ -19,23 +19,23 @@ def seed_database(db: Session):
     """Idempotently seed demo accounts, RAG knowledge base, historical media hashes, and initial records."""
     samples = generate_all_samples()
 
-    # 1. Users (Demo User + Demo Moderator)
+    # 1. Default seeded accounts (override password or create accounts via /api/auth/register)
     if db.query(User).count() == 0:
-        demo_user = User(
-            email="student@truthlens.ai",
-            full_name="Palla Revathi (Student)",
+        default_user = User(
+            email="user@truthlens.ai",
+            full_name="TRUTHLENS Member",
             password_hash=hash_password("truthlens123"),
             role="user",
             preferred_language="en",
         )
-        demo_mod = User(
+        default_mod = User(
             email="moderator@truthlens.ai",
-            full_name="Ms. J. Harini Nayana (Moderator)",
+            full_name="TRUTHLENS Moderator",
             password_hash=hash_password("moderator123"),
             role="moderator",
             preferred_language="en",
         )
-        db.add_all([demo_user, demo_mod])
+        db.add_all([default_user, default_mod])
         db.commit()
 
     # 2. RAG Knowledge Base (Curated Official & Fact-Check Sources: EN / TE / HI)

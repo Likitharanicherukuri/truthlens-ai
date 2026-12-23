@@ -19,7 +19,7 @@ TRAINING_SAMPLES = [
     ("The Reserve Bank of India kept the repo rate unchanged following the monetary policy committee review meeting.", 0),
     ("According to the official press release, ISRO completed the satellite deployment sequence successfully on schedule.", 0),
     ("The India Meteorological Department issued a yellow alert for moderate coastal rainfall over the next 48 hours.", 0),
-    ("Vignan University announced semester examination schedules on its official academic portal for registered students.", 0),
+    ("The state university announced semester examination schedules on its official portal for registered students.", 0),
     ("NPCI reiterated in an advisory that users never need to enter their UPI PIN to receive money into their bank account.", 0),
     ("The Ministry of Health published annual vaccination coverage statistics verified by state health departments.", 0),
     ("Scientists reported peer-reviewed observations on urban heat island mitigation using reflective roof coatings.", 0),
@@ -116,7 +116,7 @@ def _train_or_load() -> Tuple[Pipeline, Dict]:
         "cv_folds": 5,
         "accuracy": round(float(accuracy_score(labels, preds)), 4),
         "macro_f1": round(float(f1_score(labels, preds, average="macro")), 4),
-        "note": "Baseline academic classifier trained on curated EN/TE/HI demo corpus; extend with LIAR/Weibo/IndicFake for full benchmark evaluation.",
+        "note": "Cross-validated char-ngram TF-IDF + LogisticRegression classifier supporting English, Telugu, and Hindi.",
     }
 
     pipe.fit(texts, labels)

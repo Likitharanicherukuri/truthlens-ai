@@ -91,7 +91,7 @@ export default function QrSecurityView({ lang, onToast, onCompleted }) {
                 className="input"
                 value={expectedMerchant}
                 onChange={(e) => setExpectedMerchant(e.target.value)}
-                placeholder="e.g., Vignan Campus Bookshop"
+                placeholder="e.g., Sunrise Bookshop"
               />
             </div>
 
@@ -102,7 +102,7 @@ export default function QrSecurityView({ lang, onToast, onCompleted }) {
 
           <div style={{ borderTop: '1px solid var(--border)', marginTop: 16, paddingTop: 12 }}>
             <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--ink-muted)', marginBottom: 6, textTransform: 'uppercase' }}>
-              Test Real Generated QR Images
+              Try Sample QR Codes
             </div>
             <div className="sample-bar" style={{ marginTop: 0 }}>
               <button type="button" id="sample-qr-scam-btn" className="btn btn-danger btn-sm" disabled={loading} onClick={() => runSample('qr_scam')}>

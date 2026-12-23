@@ -4,7 +4,6 @@ import {
   BookOpen,
   FileSearch,
   History,
-  Info,
   LogIn,
   LogOut,
   PackageSearch,
@@ -55,7 +54,6 @@ export default function Sidebar({
         { id: 'moderation', label: t.moderation, icon: Scale, badge: pendingModCount },
         { id: 'rag', label: t.rag, icon: BookOpen },
         { id: 'history', label: t.history, icon: History },
-        { id: 'about', label: t.about, icon: Info },
       ],
     },
   ];

@@ -76,14 +76,14 @@ export default function ApkAnalyzerView({ lang, onToast, onCompleted }) {
 
           <div style={{ borderTop: '1px solid var(--border)', marginTop: 16, paddingTop: 12 }}>
             <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--ink-muted)', marginBottom: 6, textTransform: 'uppercase' }}>
-              Test Real Bundled Sample APKs
+              Try Sample APKs
             </div>
             <div className="sample-bar" style={{ marginTop: 0 }}>
               <button type="button" id="sample-apk-bad-btn" className="btn btn-danger btn-sm" disabled={loading} onClick={() => runSample('apk_suspicious')}>
                 Suspicious SBI KYC APK
               </button>
               <button type="button" className="btn btn-allow btn-sm" disabled={loading} onClick={() => runSample('apk_benign')}>
-                Benign Timetable APK
+                Benign Planner APK
               </button>
             </div>
           </div>

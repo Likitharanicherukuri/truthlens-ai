@@ -77,7 +77,7 @@ def generate_all_samples() -> Dict[str, Path]:
     # 3. Sample Safe Merchant UPI QR
     qr_safe_path = SAMPLE_DIR / "sample_qr_safe_merchant.png"
     if not qr_safe_path.exists():
-        payload = "upi://pay?pa=campusbookshop@oksbi&pn=Vignan%20Campus%20Bookshop&cu=INR&mc=5942&tn=Textbook%20Payment"
+        payload = "upi://pay?pa=sunrisebookshop@oksbi&pn=Sunrise%20Bookshop&cu=INR&mc=5942&tn=Book%20Payment"
         qr = qrcode.make(payload)
         qr.save(qr_safe_path)
     paths["qr_safe"] = qr_safe_path
@@ -108,25 +108,25 @@ def generate_all_samples() -> Dict[str, Path]:
         cfg = "endpoint=http://sbi-otp-collector.xyz/api/collect\nbackup=http://198.51.100.42:8080/gate\n"
         with zipfile.ZipFile(apk_bad_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
             zf.writestr("AndroidManifest.xml", manifest)
-            zf.writestr("classes.dex", b"dex\n035\x00demo_static_sample_only_non_executable_http://198.51.100.42:8080/drop")
+            zf.writestr("classes.dex", b"dex\n035\x00sample_static_only_non_executable_http://198.51.100.42:8080/drop")
             zf.writestr("res/values/config.properties", cfg)
     paths["apk_suspicious"] = apk_bad_path
 
     # 6. Sample Benign Utility APK (signed placeholder, normal permissions only)
-    apk_ok_path = SAMPLE_DIR / "sample_campus_timetable.apk"
+    apk_ok_path = SAMPLE_DIR / "sample_daily_planner.apk"
     if not apk_ok_path.exists():
         manifest = """<?xml version="1.0" encoding="utf-8"?>
-<manifest package="in.edu.vignan.timetable" versionCode="3">
+<manifest package="com.truthlens.sample.planner" versionCode="3">
     <uses-permission android:name="android.permission.INTERNET" />
-    <application android:label="Campus Timetable" />
+    <application android:label="Daily Planner" />
 </manifest>
 """
         with zipfile.ZipFile(apk_ok_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
             zf.writestr("AndroidManifest.xml", manifest)
-            zf.writestr("classes.dex", b"dex\n035\x00benign_demo_sample")
+            zf.writestr("classes.dex", b"dex\n035\x00benign_sample")
             zf.writestr("META-INF/MANIFEST.MF", "Manifest-Version: 1.0\n")
             zf.writestr("META-INF/CERT.SF", "Signature-Version: 1.0\n")
-            zf.writestr("META-INF/CERT.RSA", b"DEMO_SIGNATURE_PLACEHOLDER_NOT_PROD_KEY")
+            zf.writestr("META-INF/CERT.RSA", b"SAMPLE_CERTIFICATE_PLACEHOLDER")
     paths["apk_benign"] = apk_ok_path
 
     # 7. Sample Archived Flood Image (also registered in MediaHashRecord for old-media reuse detection!)
@@ -150,7 +150,7 @@ def generate_all_samples() -> Dict[str, Path]:
         img.save(flood_path, format="JPEG", quality=88)
     paths["flood_archive"] = flood_path
 
-    # 8. Sample Audio WAV (synthesized tone-modulated waveform for forensic demo)
+    # 8. Sample Audio WAV (synthesized tone-modulated waveform for acoustic checks)
     wav_path = SAMPLE_DIR / "sample_audio_clip.wav"
     if not wav_path.exists():
         sr = 16000
@@ -175,7 +175,7 @@ def generate_all_samples() -> Dict[str, Path]:
             frame = np.full((270, 480, 3), (38, 60, 108), dtype=np.uint8)
             cv2.rectangle(frame, (0, 210), (480, 270), (20, 32, 62), -1)
             cv2.circle(frame, (90 + i * 8, 120), 28, (215, 230, 250), -1)
-            cv2.putText(frame, f"TRUTHLENS DEMO CLIP  F{i+1:02d}", (24, 246), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (255, 255, 255), 2)
+            cv2.putText(frame, f"TRUTHLENS SAMPLE CLIP  F{i+1:02d}", (20, 246), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (255, 255, 255), 2)
             vw.write(frame)
         vw.release()
     paths["video_clip"] = vid_path

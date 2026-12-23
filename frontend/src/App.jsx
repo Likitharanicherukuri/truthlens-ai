@@ -21,7 +21,6 @@ import ApkAnalyzerView from './components/ApkAnalyzerView';
 import ModerationView from './components/ModerationView';
 import RagLibraryView from './components/RagLibraryView';
 import HistoryView from './components/HistoryView';
-import AboutView from './components/AboutView';
 import AuthModal from './components/AuthModal';
 import ResultPanel from './components/ResultPanel';
 
@@ -113,7 +112,6 @@ export default function App() {
     moderation: t.moderation,
     rag: t.rag,
     history: t.history,
-    about: t.about,
   };
 
   return (
@@ -216,7 +214,6 @@ export default function App() {
               onCompleted={refreshStats}
             />
           )}
-          {activeTab === 'about' && <AboutView />}
         </main>
       </div>
 

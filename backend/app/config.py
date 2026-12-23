@@ -15,7 +15,7 @@ DATABASE_URL = os.getenv(
     "DATABASE_URL",
     f"sqlite:///{DATA_DIR / 'truthlens.db'}",
 )
-JWT_SECRET = os.getenv("JWT_SECRET", "truthlens-ai-dev-secret-change-in-production-batch17")
+JWT_SECRET = os.getenv("JWT_SECRET", "truthlens-ai-dev-secret-change-in-production")
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", str(60 * 24)))
 

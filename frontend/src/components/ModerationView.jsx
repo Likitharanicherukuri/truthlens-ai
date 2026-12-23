@@ -77,7 +77,7 @@ export default function ModerationView({ user, onOpenAuth, onToast, onCompleted 
         <div className="callout callout-info">
           <Scale size={16} style={{ flexShrink: 0, marginTop: 1 }} />
           <div>
-            Viewing in read-only mode. Click <strong>Sign In as Moderator</strong> (or use Demo Moderator in the auth modal) to approve, warn, hold, block, or resolve appeals.
+            Viewing in read-only mode. Click <strong>Sign In as Moderator</strong> with a moderator account to approve, warn, hold, block, or resolve appeals.
           </div>
         </div>
       )}

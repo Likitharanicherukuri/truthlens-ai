@@ -29,53 +29,12 @@ export default function AuthModal({ onClose, onSuccess }) {
     }
   };
 
-  const quickLogin = async (demoEmail, demoPass) => {
-    setError('');
-    setLoading(true);
-    try {
-      const res = await api.login({ email: demoEmail, password: demoPass });
-      setAuth(res.access_token, res.user);
-      onSuccess(res.user);
-      onClose();
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
           <h2 style={{ fontSize: 19 }}>{mode === 'login' ? 'Sign In to TRUTHLENS AI' : 'Create Account'}</h2>
           <button type="button" className="btn btn-ghost btn-sm" onClick={onClose}><X size={17} /></button>
-        </div>
-
-        <div className="card-subtle" style={{ marginBottom: 14 }}>
-          <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--ink-muted)', marginBottom: 8, textTransform: 'uppercase' }}>
-            Quick Demo Access
-          </div>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              id="demo-user-login"
-              className="btn btn-secondary btn-sm"
-              disabled={loading}
-              onClick={() => quickLogin('student@truthlens.ai', 'truthlens123')}
-            >
-              Demo Student User
-            </button>
-            <button
-              type="button"
-              id="demo-mod-login"
-              className="btn btn-primary btn-sm"
-              disabled={loading}
-              onClick={() => quickLogin('moderator@truthlens.ai', 'moderator123')}
-            >
-              Demo Moderator
-            </button>
-          </div>
         </div>
 
         <form onSubmit={handleSubmit}>

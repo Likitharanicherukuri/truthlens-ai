@@ -26,7 +26,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="TRUTHLENS AI API",
-    description="Intelligent Multimodal Fraud and Misinformation Detection System (Vignan's Institute Batch 17)",
+    description="Intelligent Multimodal Fraud and Misinformation Detection Platform",
     version="1.0.0",
     lifespan=lifespan,
 )

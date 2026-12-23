@@ -80,7 +80,7 @@ export default function PaymentFraudView({ lang, onToast, onCompleted }) {
 
           <div style={{ borderTop: '1px solid var(--border)', marginTop: 16, paddingTop: 12 }}>
             <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--ink-muted)', marginBottom: 6, textTransform: 'uppercase' }}>
-              Test Bundled Tampered Sample
+              Try Sample Screenshot
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <button type="button" id="sample-payment-btn" className="btn btn-secondary btn-sm" disabled={loading} onClick={runSample}>

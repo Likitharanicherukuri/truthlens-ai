@@ -32,7 +32,7 @@ export default function MisinformationView({ lang, onToast, onCompleted }) {
       text: 'ब्रेकिंग न्यूज! सभी को मुफ्त 5G रिचार्ज मिल रहा है तुरंत लिंक क्लिक करें और 10 ग्रुप में शेयर करें!',
     },
     {
-      label: 'Conflicting Evidence Demo',
+      label: 'Conflicting Evidence Example',
       headline: 'Nationwide Transport Strike Reports',
       text: 'Breaking reports claim transport strike will trigger nationwide rail shutdown tomorrow morning.',
     },
@@ -169,7 +169,7 @@ export default function MisinformationView({ lang, onToast, onCompleted }) {
 
           <div style={{ borderTop: '1px solid var(--border)', marginTop: 16, paddingTop: 12 }}>
             <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--ink-muted)', marginBottom: 6, textTransform: 'uppercase' }}>
-              Run Real Bundled Media Samples
+              Try Sample Media
             </div>
             <div className="sample-bar" style={{ marginTop: 0 }}>
               <button type="button" className="btn btn-secondary btn-sm" disabled={loading} onClick={() => runSample('flood_archive')}>
