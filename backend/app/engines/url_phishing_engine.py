@@ -62,14 +62,21 @@ SCAM_MESSAGE_PATTERNS = [
     (r"\b(arrest|cbi|customs|parcel|drugs|fedex|police)\b.*(pay|transfer|verify|fine)", "Digital arrest / impersonation extortion cue", 28),
     (r"\b(cashback|refund|reward points?)\b.*(claim|click|expire|credit)", "Fake cashback / refund claim lure", 22),
     (r"\b(account|sim|card)\b.*(blocked|deactivated|suspended|frozen)", "Account/SIM blocking urgency threat", 22),
+    (r"\b(free|diwali|holi|pongal|festiv(?:e|al)|special|government|govt|pm)\b.{0,55}\b(bonus|subsidy|cash|grant|money|voucher|recharge|laptop|iphone)\b", "Fake government / festive free-money or bonus lure", 26),
+    (r"\b(bonus|subsidy|reward|benefit|prize)\b.{0,45}\b(every|all)\s+(citizen|user|indian|student|family|person)s?\b", "Mass free-benefit scam targeting every citizen", 24),
+    (r"\b(submit|enter|provide|share|fill|upload)\w*\b.{0,50}\b(aadhaar|aadhar|pan\s*card|bank\s*account|mobile\s*number|card\s*details|kyc\s*details)\b", "Requests sensitive Aadhaar / PAN / personal identity details", 28),
+    (r"\b(click(?:ing)?|tap|open)\w*\b.{0,30}\b(registration|claim|verify|bonus|apply|reward|kyc|free)?\s*link\b", "Suspicious registration / claim link lure", 18),
+    (r"\b(whatsapp|telegram)\b.{0,40}\b(forward|circulating|share|group|groups|contacts)\b", "Viral WhatsApp / Telegram forward pattern", 14),
     (r"(కేవైసీ|ఖాతా బ్లాక్|ఖాతా బంద్)", "Telugu fake KYC / account block lure", 26),
     (r"(ఓటీపీ|పిన్|సీవీవీ)", "Requests sensitive OTP / PIN in Telugu", 28),
-    (r"(లాటరీ|బహుమతి|గెలుచుకున్నారు|లక్షలు)", "Telugu lottery / prize scam pattern", 28),
+    (r"(ఆధార్|పాన్ కార్డ్|బ్యాంక్ వివరాలు|మొబైల్ నంబర్)", "Requests sensitive Aadhaar / personal details in Telugu", 26),
+    (r"(లాటరీ|బహుమతి|గెలుచుకున్నారు|లక్షలు|బోనస్)", "Telugu lottery / bonus / prize scam pattern", 28),
     (r"(ఫ్రీ రీఛార్జ్|క్యాష్‌బ్యాక్|ఉచిత)", "Telugu free recharge / cashback lure", 22),
     (r"(వెంటనే|అర్జెంట్|తక్షణమే|క్లిక్ చేయండి)", "Telugu urgency / click lure", 16),
     (r"(केवाईसी|खाता बंद|खाता ब्लॉक)", "Hindi fake KYC / account block lure", 26),
     (r"(ओटीपी|पिन|सीवीवी)", "Requests sensitive OTP / PIN in Hindi", 28),
-    (r"(लॉटरी|इनाम|जीते)", "Hindi lottery / prize scam pattern", 28),
+    (r"(आधार|पैन कार्ड|बैंक विवरण|मोबाइल नंबर)", "Requests sensitive Aadhaar / personal details in Hindi", 26),
+    (r"(लॉटरी|इनाम|जीते|बोनस)", "Hindi lottery / bonus / prize scam pattern", 28),
     (r"(बिजली बिल|बिजली कट|लाइन कट)", "Hindi fake electricity disconnection threat", 28),
     (r"(मुफ्त रिचार्ज|फ्री रिचार्ज|कैशबैक)", "Hindi free recharge / cashback lure", 22),
     (r"(तुरंत|अर्जेंट|अभी क्लिक|जल्दी)", "Hindi urgency / click lure", 16),
@@ -77,7 +84,7 @@ SCAM_MESSAGE_PATTERNS = [
 ]
 
 DEFENSIVE_ADVISORY_RE = re.compile(
-    r"\b(do not|don't|never|avoid)\b.{0,45}\b(share|disclose|enter|give|reveal)\b.{0,35}\b(otp|pin|cvv)\b",
+    r"\b(do not|don't|never|avoid)\b.{0,45}\b(share|disclose|enter|give|reveal|submit)\b.{0,35}\b(otp|pin|cvv|aadhaar|pan)\b",
     re.IGNORECASE,
 )
 
