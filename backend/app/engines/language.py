@@ -92,11 +92,15 @@ def analyze_sentiment_manipulation(text: str, lang: str = "en") -> Dict:
             if kw.lower() in lower:
                 hits.append(kw)
 
+    advisory_negation = bool(re.search(r"\b(never|do not|don't|avoid|warn(?:s|ed|ing)?|remind(?:s|ed|ing)?|should not|must not)\b.{0,45}\b(share|enter|send|disclose|give|scan)\b", lower))
     pattern_hits = []
     for pat in MANIPULATION_PHRASES:
         m = re.search(pat, lower, re.IGNORECASE)
         if m:
-            pattern_hits.append(m.group(0))
+            matched_text = m.group(0)
+            if advisory_negation and re.search(r"(otp|pin|cvv|kyc|aadhaar|upi|bank)", matched_text, re.I):
+                continue
+            pattern_hits.append(matched_text)
 
     exclamations = text.count("!")
     question_bursts = text.count("?")

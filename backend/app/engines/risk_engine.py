@@ -27,7 +27,11 @@ def fuse_risk_assessment(
     uncertainty gating so insufficient or conflicting evidence routes to HOLD
     rather than falsely declaring content Fake/Block.
     """
-    valid_scores = [float(v) for v in module_scores.values() if v is not None]
+    # When RAG has no relevant match ("insufficient"), do not let the neutral 50.0 prior drag calm everyday news into HOLD
+    scoring_map = dict(module_scores)
+    if evidence_state == "insufficient" and len(scoring_map) >= 2 and "rag_evidence" in scoring_map:
+        scoring_map.pop("rag_evidence", None)
+    valid_scores = [float(v) for v in scoring_map.values() if v is not None]
     if not valid_scores:
         overall = 0.0
     elif len(valid_scores) == 1:
@@ -50,11 +54,11 @@ def fuse_risk_assessment(
     overall = round(min(100.0, max(0.0, overall)), 1)
     level = risk_level_from_score(overall)
 
-    # Estimate confidence & uncertainty (FSDUF-inspired)
+    # Estimate confidence & uncertainty
     spread = (max(valid_scores) - min(valid_scores)) / 100.0 if len(valid_scores) >= 2 else 0.15
     uncertainty = 0.22 + spread * 0.35
     if evidence_state == "insufficient":
-        uncertainty += 0.28
+        uncertainty += 0.24
     elif evidence_state == "conflicting":
         uncertainty += 0.34
     elif evidence_state in ("supported", "contradicted"):
@@ -90,7 +94,12 @@ def fuse_risk_assessment(
             decision = "BLOCK"
         elif evidence_state == "insufficient" and overall < 68 and not has_explicit_policy_threat:
             verdict = "INSUFFICIENT_EVIDENCE"
-            decision = "HOLD" if overall >= 35 else "WARN"
+            if overall >= 52:
+                decision = "HOLD"
+            elif overall >= 36:
+                decision = "WARN"
+            else:
+                decision = "ALLOW"
         elif has_high_confidence_manipulation and overall >= 62:
             # Safeguard: Manipulation alone triggers HOLD/WARN for context verification unless corroborated
             verdict = "MANIPULATED_MEDIA_SUSPECTED"

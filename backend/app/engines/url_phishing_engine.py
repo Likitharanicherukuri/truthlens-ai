@@ -62,10 +62,24 @@ SCAM_MESSAGE_PATTERNS = [
     (r"\b(arrest|cbi|customs|parcel|drugs|fedex|police)\b.*(pay|transfer|verify|fine)", "Digital arrest / impersonation extortion cue", 28),
     (r"\b(cashback|refund|reward points?)\b.*(claim|click|expire|credit)", "Fake cashback / refund claim lure", 22),
     (r"\b(account|sim|card)\b.*(blocked|deactivated|suspended|frozen)", "Account/SIM blocking urgency threat", 22),
-    (r"(కేవైసీ|ఖాతా బ్లాక్|ఓటీపీ|లాటరీ|బహుమతి|కలెక్షన్|వెంటనే క్లిక్|ఫ్రీ రీఛార్జ్)", "Telugu scam/urgency keyword detected", 25),
-    (r"(केवाईसी|खाता बंद|खाता ब्लॉक|ओटीपी|लॉटरी|इनाम|बिजली कट|तुरंत क्लिक|मुफ्त रिचार्ज)", "Hindi scam/urgency keyword detected", 25),
+    (r"(కేవైసీ|ఖాతా బ్లాక్|ఖాతా బంద్)", "Telugu fake KYC / account block lure", 26),
+    (r"(ఓటీపీ|పిన్|సీవీవీ)", "Requests sensitive OTP / PIN in Telugu", 28),
+    (r"(లాటరీ|బహుమతి|గెలుచుకున్నారు|లక్షలు)", "Telugu lottery / prize scam pattern", 28),
+    (r"(ఫ్రీ రీఛార్జ్|క్యాష్‌బ్యాక్|ఉచిత)", "Telugu free recharge / cashback lure", 22),
+    (r"(వెంటనే|అర్జెంట్|తక్షణమే|క్లిక్ చేయండి)", "Telugu urgency / click lure", 16),
+    (r"(केवाईसी|खाता बंद|खाता ब्लॉक)", "Hindi fake KYC / account block lure", 26),
+    (r"(ओटीपी|पिन|सीवीवी)", "Requests sensitive OTP / PIN in Hindi", 28),
+    (r"(लॉटरी|इनाम|जीते)", "Hindi lottery / prize scam pattern", 28),
+    (r"(बिजली बिल|बिजली कट|लाइन कट)", "Hindi fake electricity disconnection threat", 28),
+    (r"(मुफ्त रिचार्ज|फ्री रिचार्ज|कैशबैक)", "Hindi free recharge / cashback lure", 22),
+    (r"(तुरंत|अर्जेंट|अभी क्लिक|जल्दी)", "Hindi urgency / click lure", 16),
     (r"\b(immediately|urgent|today only|last chance|within \d+ ?(hr|hour|min|minute)s?)\b", "Artificial time-pressure urgency tactic", 12),
 ]
+
+DEFENSIVE_ADVISORY_RE = re.compile(
+    r"\b(do not|don't|never|avoid)\b.{0,45}\b(share|disclose|enter|give|reveal)\b.{0,35}\b(otp|pin|cvv)\b",
+    re.IGNORECASE,
+)
 
 URL_EXTRACT_RE = re.compile(r"https?://[^\s<>\"']+|www\.[^\s<>\"']+", re.IGNORECASE)
 IPV4_RE = re.compile(r"^\d{1,3}(\.\d{1,3}){3}$")
@@ -225,17 +239,20 @@ def analyze_phishing_submission(url: str = "", message_text: str = "", channel: 
     url_reports = [analyze_url(u) for u in all_urls[:6]]
     max_url_score = max((r["risk_score"] for r in url_reports), default=0.0)
 
+    is_defensive = bool(DEFENSIVE_ADVISORY_RE.search(message_text or "")) and not url_reports
     msg_score = 0.0
     msg_indicators: List[Dict] = []
-    if message_text and message_text.strip():
+    if message_text and message_text.strip() and not is_defensive:
         for pattern, label, weight in SCAM_MESSAGE_PATTERNS:
             if re.search(pattern, message_text, re.IGNORECASE):
                 msg_score += weight
                 msg_indicators.append({"severity": "high" if weight >= 22 else "medium", "label": label, "detail": f"Matched inside {channel.upper()} content."})
+    elif is_defensive:
+        msg_indicators.append({"severity": "info", "label": "Defensive safety advisory detected", "detail": "Message warns users NOT to share OTP/PIN/CVV."})
     msg_score = round(min(100.0, msg_score), 1)
 
     if url_reports and message_text.strip():
-        combined = min(100.0, max(max_url_score, msg_score) * 0.72 + min(max_url_score, msg_score) * 0.35 + (8.0 if max_url_score >= 40 and msg_score >= 25 else 0.0))
+        combined = min(100.0, max(max_url_score, msg_score) * 0.72 + min(max_url_score, msg_score) * 0.35 + (10.0 if max_url_score >= 40 and msg_score >= 25 else 0.0))
     elif url_reports:
         combined = max_url_score
     else:
